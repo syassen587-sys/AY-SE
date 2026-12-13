@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="دبدوب أميجرومي كروشيه">
+  <rect width="480" height="360" fill="#f9f0e7"/>
+  <ellipse cx="240" cy="316" rx="92" ry="15" fill="#d8c0ad" opacity="0.55"/>
+  <!-- Ears -->
+  <circle cx="186" cy="96" r="24" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <circle cx="186" cy="96" r="12" fill="#ebd2be"/>
+  <circle cx="294" cy="96" r="24" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <circle cx="294" cy="96" r="12" fill="#ebd2be"/>
+  <!-- Body -->
+  <ellipse cx="240" cy="242" rx="64" ry="68" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <ellipse cx="240" cy="248" rx="38" ry="42" fill="#ebd2be"/>
+  <!-- Arms & Legs -->
+  <ellipse cx="172" cy="230" rx="20" ry="34" transform="rotate(28 172 230)" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <ellipse cx="308" cy="230" rx="20" ry="34" transform="rotate(-28 308 230)" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <ellipse cx="198" cy="296" rx="24" ry="18" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <ellipse cx="282" cy="296" rx="24" ry="18" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <!-- Ribbon Bow -->
+  <polygon points="240,202 212,188 212,216" fill="#c06c47"/>
+  <polygon points="240,202 268,188 268,216" fill="#c06c47"/>
+  <circle cx="240" cy="202" r="7" fill="#9c5030"/>
+  <!-- Head -->
+  <circle cx="240" cy="144" r="56" fill="#c78d62" stroke="#8f5b38" stroke-width="3"/>
+  <ellipse cx="240" cy="158" rx="26" ry="20" fill="#ebd2be"/>
+  <circle cx="218" cy="136" r="5.5" fill="#2c1e16"/>
+  <circle cx="262" cy="136" r="5.5" fill="#2c1e16"/>
+  <ellipse cx="240" cy="152" rx="8" ry="6" fill="#3a241a"/>
+  <path d="M232 162 Q240 170 248 162" fill="none" stroke="#3a241a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

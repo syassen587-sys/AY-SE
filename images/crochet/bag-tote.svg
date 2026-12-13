@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="شنطة توت باج كروشيه">
+  <rect width="480" height="360" fill="#f9efe6"/>
+  <ellipse cx="240" cy="316" rx="115" ry="16" fill="#d9c2b0" opacity="0.55"/>
+  <path d="M185 112 C185 52, 295 52, 295 112" fill="none" stroke="#b45c39" stroke-width="12" stroke-linecap="round"/>
+  <rect x="135" y="108" width="210" height="196" rx="22" fill="#fffaf4" stroke="#c06c47" stroke-width="3.5"/>
+  <!-- 3x3 Granny Motif -->
+  <g transform="translate(152,124)">
+    <rect x="0" y="0" width="52" height="52" rx="8" fill="#f5dfd0" stroke="#c06c47" stroke-width="2"/>
+    <circle cx="26" cy="26" r="15" fill="#d9825b"/><circle cx="26" cy="26" r="6" fill="#fffaf4"/>
+    <rect x="62" y="0" width="52" height="52" rx="8" fill="#e6eee3" stroke="#7d9b76" stroke-width="2"/>
+    <circle cx="88" cy="26" r="15" fill="#7d9b76"/><circle cx="88" cy="26" r="6" fill="#fffaf4"/>
+    <rect x="124" y="0" width="52" height="52" rx="8" fill="#f5dfd0" stroke="#c06c47" stroke-width="2"/>
+    <circle cx="150" cy="26" r="15" fill="#d9825b"/><circle cx="150" cy="26" r="6" fill="#fffaf4"/>
+
+    <rect x="0" y="60" width="52" height="52" rx="8" fill="#e6eee3" stroke="#7d9b76" stroke-width="2"/>
+    <circle cx="26" cy="86" r="15" fill="#e0a96d"/><circle cx="26" cy="86" r="6" fill="#fffaf4"/>
+    <rect x="62" y="60" width="52" height="52" rx="8" fill="#f5dfd0" stroke="#c06c47" stroke-width="2"/>
+    <circle cx="88" cy="86" r="15" fill="#c06c47"/><circle cx="88" cy="86" r="6" fill="#fffaf4"/>
+    <rect x="124" y="60" width="52" height="52" rx="8" fill="#e6eee3" stroke="#7d9b76" stroke-width="2"/>
+    <circle cx="150" cy="86" r="15" fill="#e0a96d"/><circle cx="150" cy="86" r="6" fill="#fffaf4"/>
+
+    <rect x="0" y="120" width="52" height="52" rx="8" fill="#f5dfd0" stroke="#c06c47" stroke-width="2"/>
+    <circle cx="26" cy="146" r="15" fill="#d9825b"/><circle cx="26" cy="146" r="6" fill="#fffaf4"/>
+    <rect x="62" y="120" width="52" height="52" rx="8" fill="#e6eee3" stroke="#7d9b76" stroke-width="2"/>
+    <circle cx="88" cy="146" r="15" fill="#7d9b76"/><circle cx="88" cy="146" r="6" fill="#fffaf4"/>
+    <rect x="124" y="120" width="52" height="52" rx="8" fill="#f5dfd0" stroke="#c06c47" stroke-width="2"/>
+    <circle cx="150" cy="146" r="15" fill="#d9825b"/><circle cx="150" cy="146" r="6" fill="#fffaf4"/>
+  </g>
+</svg>

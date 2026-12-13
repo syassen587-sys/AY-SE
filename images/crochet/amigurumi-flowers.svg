@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="بوكيه وميداليات ورد كروشيه">
+  <rect width="480" height="360" fill="#fbf2ee"/>
+  <ellipse cx="240" cy="314" rx="95" ry="14" fill="#d9c2bc" opacity="0.5"/>
+  <!-- Stems -->
+  <path d="M240 296 L240 160 M240 296 L185 180 M240 296 L295 180" stroke="#5b7855" stroke-width="6" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <ellipse cx="210" cy="235" rx="26" ry="11" transform="rotate(-30 210 235)" fill="#7d9b76"/>
+  <ellipse cx="270" cy="235" rx="26" ry="11" transform="rotate(30 270 235)" fill="#7d9b76"/>
+  <!-- Wrap -->
+  <polygon points="180,225 300,225 256,308 224,308" fill="#ebd6c3" stroke="#b45c39" stroke-width="3"/>
+  <!-- Sunflower -->
+  <g transform="translate(240,124)">
+    <circle cx="0" cy="-28" r="14" fill="#eab308"/><circle cx="20" cy="-20" r="14" fill="#eab308"/>
+    <circle cx="28" cy="0" r="14" fill="#eab308"/><circle cx="20" cy="20" r="14" fill="#eab308"/>
+    <circle cx="0" cy="28" r="14" fill="#eab308"/><circle cx="-20" cy="20" r="14" fill="#eab308"/>
+    <circle cx="-28" cy="0" r="14" fill="#eab308"/><circle cx="-20" cy="-20" r="14" fill="#eab308"/>
+    <circle cx="0" cy="0" r="18" fill="#6b3e26"/>
+  </g>
+  <!-- Rose Left -->
+  <g transform="translate(178,162)">
+    <circle cx="0" cy="0" r="28" fill="#d9777f"/>
+    <circle cx="-6" cy="-4" r="18" fill="#e8949b"/>
+    <circle cx="4" cy="4" r="10" fill="#c05761"/>
+  </g>
+  <!-- Daisy Right -->
+  <g transform="translate(302,162)">
+    <circle cx="0" cy="-18" r="12" fill="#fffaf5"/><circle cx="17" cy="-6" r="12" fill="#fffaf5"/>
+    <circle cx="11" cy="14" r="12" fill="#fffaf5"/><circle cx="-11" cy="14" r="12" fill="#fffaf5"/>
+    <circle cx="-17" cy="-6" r="12" fill="#fffaf5"/>
+    <circle cx="0" cy="0" r="11" fill="#e0a96d"/>
+  </g>
+</svg>

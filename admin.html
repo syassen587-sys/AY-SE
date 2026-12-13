@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الأدمن بدون أكواد | AY SE كروشيه</title>
+  <meta name="description" content="لوحة تحكم الأدمن لتحديث تطبيق ومتجر AY SE بالكامل بدون أكواد: الطلبات، المنتجات، الأقسام، الألوان، فودافون واتصالات كاش، وحسابات العملاء.">
+  <link rel="icon" type="image/svg+xml" href="images/crochet/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/firebase-sync.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+  <div id="site-announcement-bar" class="announcement-bar" hidden></div>
+
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <div class="loader-brand">AY SE</div>
+  </div>
+
+  <header id="site-header" class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="الصفحة الرئيسية لمتجر AY SE">
+        <img src="images/crochet/logo.svg" alt="شعار AY SE" width="44" height="44" data-brand-logo>
+        <div class="brand-logo-text">
+          <span class="brand-logo-name" data-brand-name>AY <span>SE</span></span>
+          <span class="brand-logo-sub" data-owner-name>كروشيه هاند ميد</span>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="products.html" class="nav-link">منتجات الكروشيه</a></li>
+          <li>
+            <a href="cart.html" class="nav-link">
+              <span>عربة التسوق</span>
+              <span class="cart-badge is-empty" data-cart-badge>0</span>
+            </a>
+          </li>
+          <li><a href="reservation.html" class="nav-link">طلب خاص / حجز</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="auth-nav-group" data-account-nav></div>
+        <a href="admin.html" class="admin-nav-btn is-active" title="لوحة الأدمن" aria-label="لوحة الأدمن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>الأدمن</span>
+        </a>
+        <a href="cart.html" class="mobile-cart-link" aria-label="عربة التسوق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge is-empty" data-cart-badge>0</span>
+        </a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <span>لوحة الأدمن</span>
+        </nav>
+        <h1>لوحة تحكم الأدمن (تحديث المتجر بدون أكواد)</h1>
+        <p>تحكمي في كل شيء من هنا: الطلبات الواردة، منتجات وأسعار الكروشيه، الأقسام، ألوان التطبيق، أرقام فودافون واتصالات كاش، والعملاء.</p>
+      </div>
+    </section>
+
+    <section id="admin-page-root" class="section">
+      <div class="container">
+        <!-- Admin Login Gate -->
+        <div id="admin-login-gate" class="panel-card admin-pin-gate" hidden>
+          <span class="section-eyebrow">دخول المالك</span>
+          <h2 class="panel-title">تسجيل دخول الأدمن</h2>
+          <p class="section-subtitle" style="margin-bottom: 18px;">أدخل رقم الأدمن وكلمة السر الخاصة بك لفتح لوحة التحكم.</p>
+
+          <div id="admin-unconfigured-notice" class="notice-box notice-warning" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>أول مرة؟ اكتب رقم موبايلك وكلمة السر التي تريدها ثم اضغط «دخول الأدمن» ليتم حفظهما كحساب الأدمن الوحيد.</span>
+          </div>
+
+          <form id="admin-login-form" class="form-stack" novalidate>
+            <div class="form-field">
+              <label for="admin-login-phone" class="form-label">رقم الأدمن</label>
+              <input id="admin-login-phone" type="tel" class="form-control" dir="ltr" placeholder="010XXXXXXXX" autocomplete="tel" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="admin-login-pass" class="form-label">كلمة السر</label>
+              <div class="password-input-wrap">
+                <input id="admin-login-pass" type="password" class="form-control" dir="ltr" placeholder="أدخل كلمة السر..." autocomplete="current-password" required>
+                <button type="button" class="password-toggle-btn" data-toggle-pass="admin-login-pass">إظهار</button>
+              </div>
+              <span class="form-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">دخول الأدمن</button>
+          </form>
+        </div>
+
+        <!-- Admin Workspace -->
+        <div id="admin-workspace" hidden>
+          <div class="admin-toolbar panel-card">
+            <div class="admin-toolbar-info">
+              <span id="admin-override-status" class="section-eyebrow" style="margin:0;">أنت مسجّل كأدمن</span>
+              <p class="admin-toolbar-note">
+                كل تعديل تحفظه هنا يطبق <strong>فوراً</strong> في المتجر، كما يظهر لك زر <strong>«تعديل سريع»</strong> على المنتجات أثناء تصفح الموقع.
+              </p>
+            </div>
+            <div class="admin-toolbar-actions">
+              <a href="index.html" class="btn btn-primary btn-sm">معاينة المتجر (وضع الأدمن)</a>
+              <button id="admin-logout-btn" type="button" class="btn btn-danger btn-sm">تسجيل خروج الأدمن</button>
+            </div>
+          </div>
+
+          <!-- Live Stats -->
+          <div class="admin-stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">إجمالي الطلبات</div>
+              <div id="stat-orders-count" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">طلبات قيد المراجعة</div>
+              <div id="stat-pending-count" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">منتجات الكروشيه</div>
+              <div id="stat-products-count" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">العملاء المسجلون</div>
+              <div id="stat-users-count" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة الأدمن">
+            <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="orders">الطلبات والحجوزات</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="products">المنتجات والأسعار</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="categories">الأقسام</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="design">المظهر والألوان والنصوص</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="contact">فودافون واتصالات كاش والواتس</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="security">العملاء والمزامنة والنسخ الاحتياطي</button>
+          </div>
+
+          <!-- Panel 1: Orders Management -->
+          <section class="admin-panel" data-admin-panel="orders">
+            <div class="panel-card">
+              <div class="panel-title">
+                <span>الطلبات والحجوزات الواردة</span>
+                <select id="admin-orders-filter" class="form-control admin-order-select" aria-label="تصفية الطلبات">
+                  <option value="all">كل الطلبات</option>
+                  <option value="pending_admin">بانتظار موافقة الأدمن</option>
+                  <option value="approved">تمت الموافقة</option>
+                  <option value="rejected">مرفوض</option>
+                  <option value="crafting">جاري شغل الكروشيه</option>
+                  <option value="shipped">تم الشحن</option>
+                  <option value="completed">تم التسليم</option>
+                </select>
+              </div>
+              <div id="admin-orders-empty" class="empty-state" style="padding:36px 16px;" hidden>
+                <h3>لا توجد طلبات مسجلة حالياً</h3>
+                <p>أي طلب أو حجز يقوم به العملاء عبر فودافون كاش أو اتصالات كاش أو واتساب سيظهر هنا مباشرة.</p>
+              </div>
+              <div id="admin-orders-list" class="orders-list"></div>
+            </div>
+          </section>
+
+          <!-- Panel 2: Products Manager -->
+          <section class="admin-panel" data-admin-panel="products" hidden>
+            <div class="panel-card" style="margin-bottom: 24px;">
+              <div class="panel-title">
+                <span>تعديل سريع لصور وأسعار منتجات الكروشيه</span>
+                <span id="admin-products-count" class="section-eyebrow" style="margin:0;">0</span>
+              </div>
+              <p class="section-subtitle" style="margin-bottom: 18px;">
+                غيّر سعر أو اسم أي منتج واضغط «حفظ»، أو اضغط «تغيير الصورة» لرفع صورة جديدة من هاتفك أو جهازك فوراً.
+              </p>
+              <div id="admin-products-list" class="admin-inline-products"></div>
+            </div>
+
+            <div class="panel-card">
+              <h2 id="admin-product-form-title" class="panel-title">إضافة منتج كروشيه جديد (أو تعديل كامل)</h2>
+              <form id="admin-product-form" class="form-stack">
+                <input id="prod-edit-id" type="hidden">
+
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="prod-name" class="form-label">اسم المنتج <span class="required-mark">*</span></label>
+                    <input id="prod-name" type="text" class="form-control" placeholder="مثال: شنطة توت باج كروشيه" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prod-category" class="form-label">القسم <span class="required-mark">*</span></label>
+                    <select id="prod-category" class="form-control" required></select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prod-price" class="form-label">السعر الحالي (ج.م) <span class="required-mark">*</span></label>
+                    <input id="prod-price" type="number" min="1" step="1" class="form-control" placeholder="مثال: 450" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prod-old-price" class="form-label">السعر قبل الخصم (اختياري)</label>
+                    <input id="prod-old-price" type="number" min="0" step="1" class="form-control" placeholder="اتركه فارغاً أو 0 لو بدون خصم">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prod-prep-time" class="form-label">مدة التجهيز</label>
+                    <input id="prod-prep-time" type="text" class="form-control" placeholder="مثال: جاهز للشحن أو تجهيز 3 أيام">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prod-colors" class="form-label">الألوان المتاحة (افصل بفاصلة)</label>
+                    <input id="prod-colors" type="text" class="form-control" placeholder="مثال: كريمي, تيراكوتا, وردي">
+                  </div>
+                </div>
+
+                <div class="form-field admin-image-field">
+                  <label for="prod-image-path" class="form-label">صورة المنتج</label>
+                  <div class="admin-image-preview-row">
+                    <img id="prod-image-preview" src="images/crochet/logo.svg" alt="معاينة صورة المنتج" class="admin-thumb">
+                    <div class="admin-image-inputs">
+                      <input id="prod-image-path" type="text" class="form-control" value="images/crochet/logo.svg">
+                      <label class="btn btn-outline btn-sm" for="prod-image-file">
+                        اختيار صورة من جهازك
+                        <input id="prod-image-file" type="file" accept="image/*" hidden>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-desc" class="form-label">وصف المنتج والخامة <span class="required-mark">*</span></label>
+                  <textarea id="prod-desc" class="form-control" placeholder="اكتب وصفاً واضحاً للخيط والمقاس..." required></textarea>
+                </div>
+
+                <div class="admin-checkbox-row">
+                  <label class="res-toggle-label">
+                    <input id="prod-featured" type="checkbox" class="res-checkbox">
+                    <span>عرض في الصفحة الرئيسية (مميز)</span>
+                  </label>
+                  <label class="res-toggle-label">
+                    <input id="prod-instock" type="checkbox" class="res-checkbox" checked>
+                    <span>متوفر للطلب حالياً</span>
+                  </label>
+                </div>
+
+                <div class="summary-action-row">
+                  <button id="prod-submit-btn" type="submit" class="btn btn-primary btn-lg">إضافة المنتج</button>
+                  <button id="prod-cancel-edit-btn" type="button" class="btn btn-outline" hidden>إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Panel 3: Categories CRUD -->
+          <section class="admin-panel" data-admin-panel="categories" hidden>
+            <div class="two-col-layout">
+              <div class="panel-card">
+                <h2 id="admin-cat-form-title" class="panel-title">إضافة قسم جديد</h2>
+                <form id="admin-category-form" class="form-stack">
+                  <input id="cat-edit-id" type="hidden">
+                  <div class="form-field">
+                    <label for="cat-name" class="form-label">اسم القسم <span class="required-mark">*</span></label>
+                    <input id="cat-name" type="text" class="form-control" placeholder="مثال: شنط مكرمية" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="cat-desc" class="form-label">وصف القسم <span class="required-mark">*</span></label>
+                    <textarea id="cat-desc" class="form-control" placeholder="وصف مختصر للأقسام..." required></textarea>
+                  </div>
+                  <div class="form-field admin-image-field">
+                    <label for="cat-image-path" class="form-label">صورة القسم</label>
+                    <div class="admin-image-preview-row">
+                      <img id="cat-image-preview" src="images/crochet/logo.svg" alt="معاينة القسم" class="admin-thumb">
+                      <div class="admin-image-inputs">
+                        <input id="cat-image-path" type="text" class="form-control" value="images/crochet/logo.svg">
+                        <label class="btn btn-outline btn-sm" for="cat-image-file">
+                          رفع صورة من جهازك
+                          <input id="cat-image-file" type="file" accept="image/*" hidden>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="summary-action-row">
+                    <button id="cat-submit-btn" type="submit" class="btn btn-primary">إضافة القسم</button>
+                    <button id="cat-cancel-edit-btn" type="button" class="btn btn-outline" hidden>إلغاء التعديل</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-title">
+                  <span>الأقسام الحالية</span>
+                  <span id="admin-categories-count" class="section-eyebrow" style="margin:0;">0</span>
+                </div>
+                <div id="admin-categories-list" class="admin-items-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 4: Visual App & Theme Customizer (No Code!) -->
+          <section class="admin-panel" data-admin-panel="design" hidden>
+            <div class="panel-card" style="margin-bottom: 24px;">
+              <h2 class="panel-title">تغيير مظهر وألوان التطبيق بضغطة زر</h2>
+              <form id="admin-theme-form" class="form-stack">
+                <div id="admin-theme-presets" class="theme-presets-grid"></div>
+
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="cfg-custom-accent" class="form-label">لون الأزرار والتمييز المخصص (اختياري)</label>
+                    <div class="color-picker-row">
+                      <input id="cfg-custom-accent-picker" type="color" class="color-picker-input" value="#c06c47">
+                      <input id="cfg-custom-accent" type="text" class="form-control" dir="ltr" placeholder="اتركه فارغاً لاستخدام لون الثيم">
+                      <button id="clear-accent-btn" type="button" class="btn btn-outline btn-sm">تلقائي</button>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-custom-bg" class="form-label">لون الخلفية الرئيسي المخصص (اختياري)</label>
+                    <div class="color-picker-row">
+                      <input id="cfg-custom-bg-picker" type="color" class="color-picker-input" value="#fdf8f3">
+                      <input id="cfg-custom-bg" type="text" class="form-control" dir="ltr" placeholder="اتركه فارغاً لاستخدام خلفية الثيم">
+                      <button id="clear-bg-btn" type="button" class="btn btn-outline btn-sm">تلقائي</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-checkbox-row">
+                  <label class="res-toggle-label">
+                    <input id="cfg-ann-enabled" type="checkbox" class="res-checkbox" checked>
+                    <span>إظهار شريط الإعلانات والعروض أعلى الموقع</span>
+                  </label>
+                </div>
+
+                <div class="form-field">
+                  <label for="cfg-ann-text" class="form-label">نص شريط الإعلانات العلوي</label>
+                  <input id="cfg-ann-text" type="text" class="form-control" placeholder="مثال: خصم 10% على أول طلب كروشيه...">
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary btn-lg">حفظ وتطبيق المظهر فوراً</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-title">تعديل النصوص الرئيسية والهوية والصور</h2>
+              <form id="admin-settings-form" class="form-stack">
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="cfg-brand-name" class="form-label">اسم البراند</label>
+                    <input id="cfg-brand-name" type="text" class="form-control" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-owner-name" class="form-label">العنوان الفرعي تحت الشعار</label>
+                    <input id="cfg-owner-name" type="text" class="form-control" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-owner-en" class="form-label">السطر الإنجليزي</label>
+                    <input id="cfg-owner-en" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-hero-badge" class="form-label">شارة البداية</label>
+                    <input id="cfg-hero-badge" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-hero-title" class="form-label">العنوان الرئيسي بالصفحة الأولى</label>
+                    <input id="cfg-hero-title" type="text" class="form-control" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-hero-brand-line" class="form-label">السطر الفرعي للهيرو</label>
+                    <input id="cfg-hero-brand-line" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-hero-cta" class="form-label">نص زر التسوق الرئيسي</label>
+                    <input id="cfg-hero-cta" type="text" class="form-control">
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cfg-hero-desc" class="form-label">النص التعريفي في الصفحة الرئيسية</label>
+                  <textarea id="cfg-hero-desc" class="form-control"></textarea>
+                </div>
+
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="cfg-p1-title" class="form-label">عنوان الميزة 1</label>
+                    <input id="cfg-p1-title" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-p1-desc" class="form-label">وصف الميزة 1</label>
+                    <input id="cfg-p1-desc" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-p2-title" class="form-label">عنوان الميزة 2</label>
+                    <input id="cfg-p2-title" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-p2-desc" class="form-label">وصف الميزة 2</label>
+                    <input id="cfg-p2-desc" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-p3-title" class="form-label">عنوان الميزة 3</label>
+                    <input id="cfg-p3-title" type="text" class="form-control">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-p3-desc" class="form-label">وصف الميزة 3</label>
+                    <input id="cfg-p3-desc" type="text" class="form-control">
+                  </div>
+                </div>
+
+                <div class="admin-form-grid">
+                  <div class="form-field admin-image-field">
+                    <label for="cfg-logo-path" class="form-label">صورة الشعار (Logo)</label>
+                    <div class="admin-image-preview-row">
+                      <img id="cfg-logo-preview" src="images/crochet/logo.svg" alt="معاينة الشعار" class="admin-thumb">
+                      <div class="admin-image-inputs">
+                        <input id="cfg-logo-path" type="text" class="form-control">
+                        <label class="btn btn-outline btn-sm" for="cfg-logo-file">
+                          تغيير الشعار من جهازك
+                          <input id="cfg-logo-file" type="file" accept="image/*" hidden>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-field admin-image-field">
+                    <label for="cfg-profile-path" class="form-label">الصورة الرئيسية بالصفحة الأولى</label>
+                    <div class="admin-image-preview-row">
+                      <img id="cfg-profile-preview" src="images/crochet/hero-crochet.svg" alt="معاينة الصورة الرئيسية" class="admin-thumb">
+                      <div class="admin-image-inputs">
+                        <input id="cfg-profile-path" type="text" class="form-control">
+                        <label class="btn btn-outline btn-sm" for="cfg-profile-file">
+                          تغيير الصورة من جهازك
+                          <input id="cfg-profile-file" type="file" accept="image/*" hidden>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary btn-lg">حفظ الهوية والنصوص والصور</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Panel 5: Payment Wallets & Social Links -->
+          <section class="admin-panel" data-admin-panel="contact" hidden>
+            <div class="panel-card">
+              <h2 class="panel-title">أرقام فودافون واتصالات كاش والواتساب والروابط</h2>
+              <form id="admin-contact-form" class="form-stack">
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="cfg-whatsapp-num" class="form-label">رقم الواتساب لاستقبال الطلبات</label>
+                    <input id="cfg-whatsapp-num" type="tel" class="form-control" dir="ltr" placeholder="010XXXXXXXX">
+                    <small style="color: var(--text-muted);">اكتب رقمك المصري مباشرة (مثل 010XXXXXXXX) وسيتم تحويله تلقائياً لرابط واتساب.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-vodafone-cash" class="form-label">رقم محفظة فودافون كاش (Vodafone Cash)</label>
+                    <input id="cfg-vodafone-cash" type="tel" class="form-control" dir="ltr" placeholder="010XXXXXXXX">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-etisalat-cash" class="form-label">رقم محفظة اتصالات كاش (Etisalat Cash)</label>
+                    <input id="cfg-etisalat-cash" type="tel" class="form-control" dir="ltr" placeholder="011XXXXXXXX">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-whatsapp-channel" class="form-label">لينك قناة الواتساب</label>
+                    <input id="cfg-whatsapp-channel" type="url" class="form-control" dir="ltr" placeholder="https://whatsapp.com/channel/...">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-youtube-url" class="form-label">لينك قناة اليوتيوب</label>
+                    <input id="cfg-youtube-url" type="url" class="form-control" dir="ltr" placeholder="https://www.youtube.com/@...">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-instagram-url" class="form-label">لينك إنستغرام</label>
+                    <input id="cfg-instagram-url" type="url" class="form-control" dir="ltr" placeholder="https://www.instagram.com/...">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-facebook-url" class="form-label">لينك فيسبوك</label>
+                    <input id="cfg-facebook-url" type="url" class="form-control" dir="ltr" placeholder="https://www.facebook.com/...">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-tiktok-url" class="form-label">لينك تيك توك</label>
+                    <input id="cfg-tiktok-url" type="url" class="form-control" dir="ltr" placeholder="https://www.tiktok.com/@...">
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cfg-payment-instructions" class="form-label">تعليمات الدفع التي تظهر للعميل عند التحويل</label>
+                  <textarea id="cfg-payment-instructions" class="form-control"></textarea>
+                </div>
+
+                <div class="admin-checkbox-row">
+                  <label class="res-toggle-label">
+                    <input id="cfg-wa-direct-enabled" type="checkbox" class="res-checkbox" checked>
+                    <span>تفعيل خيار «الطلب المباشر عبر واتساب» في طرق الدفع</span>
+                  </label>
+                  <label class="res-toggle-label">
+                    <input id="cfg-cod-enabled" type="checkbox" class="res-checkbox" checked>
+                    <span>تفعيل خيار الدفع عند الاستلام (COD)</span>
+                  </label>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary btn-lg">حفظ أرقام الدفع والروابط</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Panel 6: Customers, Cloud Sync, Security & Backups -->
+          <section class="admin-panel" data-admin-panel="security" hidden>
+            <div class="panel-card" style="margin-bottom: 24px;">
+              <div class="panel-title">
+                <span>حسابات العملاء المسجلين</span>
+                <span id="admin-users-count" class="section-eyebrow" style="margin:0;">0</span>
+              </div>
+              <div id="admin-users-empty" class="empty-state" style="padding:28px 16px;" hidden>
+                <h3>لا يوجد عملاء مسجلون بعد</h3>
+                <p>عند إنشاء العملاء لحسابات في صفحة «حسابي» ستظهر بياناتهم هنا.</p>
+              </div>
+              <div id="admin-users-list" class="admin-items-list"></div>
+            </div>
+
+            <div class="panel-card" style="margin-bottom: 24px;">
+              <div class="panel-title">
+                <span>ربط المزامنة السحابية (لتحديث كل الأجهزة والموبايلات تلقائياً)</span>
+                <span id="admin-cloud-badge" class="section-eyebrow" style="margin:0;">غير مربوط بعد</span>
+              </div>
+              <p class="section-subtitle" style="margin-bottom: 16px;">
+                عند ربط قاعدة بيانات <strong>Firebase</strong>، أي تعديل تحفظه في الأسعار أو الصور أو الألوان أو الطلبات يصل لكل الأجهزة فوراً.
+              </p>
+
+              <div id="admin-cloud-diag" class="notice-box notice-warning" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="admin-cloud-diag-text"></span>
+              </div>
+
+              <form id="admin-cloud-form" class="form-stack" novalidate>
+                <div class="form-field">
+                  <label for="cfg-fb-paste" class="form-label">لصق سريع لكود firebaseConfig من Firebase (اختياري)</label>
+                  <textarea id="cfg-fb-paste" class="form-control" dir="ltr" style="min-height: 76px;" placeholder="الصق هنا كود const firebaseConfig = { ... } وسيتم استخراج apiKey و appId تلقائياً"></textarea>
+                </div>
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="cfg-fb-apikey" class="form-label">Firebase API Key</label>
+                    <input id="cfg-fb-apikey" type="text" class="form-control" dir="ltr" placeholder="AIzaSy...">
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-fb-appid" class="form-label">Firebase App ID</label>
+                    <input id="cfg-fb-appid" type="text" class="form-control" dir="ltr" placeholder="1:373917109965:web:...">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cfg-cloud-url" class="form-label">أو رابط Realtime Database URL</label>
+                  <input id="cfg-cloud-url" type="url" class="form-control" dir="ltr" placeholder="https://ay-se-22de9-default-rtdb.firebaseio.com">
+                </div>
+                <div class="form-field">
+                  <label for="cfg-ws-url" class="form-label">أو رابط سيرفر WebSocket للمزامنة الفورية (server.js)</label>
+                  <input id="cfg-ws-url" type="text" class="form-control" dir="ltr" placeholder="ws://localhost:8080 أو wss://your-domain.com">
+                </div>
+                <div class="summary-action-row">
+                  <button type="submit" class="btn btn-primary">حفظ ومزامنة جميع الأجهزة الآن</button>
+                  <button id="admin-cloud-pull-btn" type="button" class="btn btn-outline">جلب أحدث البيانات من السحابة</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="two-col-layout">
+              <div class="panel-card">
+                <h2 class="panel-title">تحديث رقم الأدمن أو كلمة السر</h2>
+                <form id="admin-update-auth-form" class="form-stack" novalidate>
+                  <div class="form-field">
+                    <label for="admin-upd-phone" class="form-label">رقم الأدمن</label>
+                    <input id="admin-upd-phone" type="tel" class="form-control" dir="ltr" placeholder="010XXXXXXXX" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-upd-pass" class="form-label">كلمة السر الجديدة</label>
+                    <div class="password-input-wrap">
+                      <input id="admin-upd-pass" type="password" class="form-control" dir="ltr" placeholder="4 أحرف أو أرقام على الأقل" required>
+                      <button type="button" class="password-toggle-btn" data-toggle-pass="admin-upd-pass">إظهار</button>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">حفظ بيانات الأدمن</button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <h2 class="panel-title">النسخ الاحتياطي ونشر التعديلات</h2>
+                <p class="section-subtitle" style="margin-bottom: 16px;">
+                  احفظ نسخة احتياطية كاملة أو نزّل ملف البيانات الجاهز لتثبيته على الاستضافة:
+                </p>
+                <div class="form-stack">
+                  <button id="admin-download-js-btn" type="button" class="btn btn-primary">تنزيل ملف البيانات الجاهز (products.js)</button>
+                  <button id="admin-download-fb-btn" type="button" class="btn btn-primary">تنزيل ملف المزامنة الجاهز (firebase-sync.js)</button>
+                  <button id="admin-export-json-btn" type="button" class="btn btn-secondary">حفظ نسخة احتياطية (JSON)</button>
+                  <label class="btn btn-outline" for="admin-import-json-input" style="cursor:pointer;">
+                    استرجاع نسخة احتياطية (JSON)
+                    <input id="admin-import-json-input" type="file" accept="application/json,.json" hidden>
+                  </label>
+                  <button id="admin-reset-all-btn" type="button" class="btn btn-danger">استعادة الإعدادات الافتراضية للمتجر</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="images/crochet/logo.svg" alt="شعار AY SE" width="44" height="44" data-brand-logo>
+            <div class="brand-logo-text">
+              <span class="brand-logo-name" data-brand-name>AY <span>SE</span></span>
+              <span class="brand-logo-sub" data-owner-name>كروشيه هاند ميد</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            متجر AY SE للكروشيه والمشغولات اليدوية المصنوعة بحب من أجود الخيوط. جميع الأسعار بالجنيه المصري (EGP).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">منتجات الكروشيه</a></li>
+            <li><a href="cart.html">عربة التسوق</a></li>
+            <li><a href="reservation.html">طلب خاص / حجز</a></li>
+            <li><a href="checkout.html">إتمام الطلب</a></li>
+            <li><a href="login.html">تسجيل الدخول</a></li>
+            <li><a href="register.html">إنشاء حساب</a></li>
+            <li><a href="account.html">حسابي</a></li>
+            <li><a href="admin.html">لوحة الأدمن</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">تواصل معنا</h3>
+          <ul class="footer-links">
+            <li><a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" data-whatsapp-channel>Follow the 🎀 "𝐴𝑌 𝑆𝐸" 🧶 channel on WhatsApp</a></li>
+            <li><a href="index.html#community" data-youtube-channel>قناة اليوتيوب</a></li>
+            <li><a href="reservation.html">احجزي قطعتك الآن</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-current-year>2026</span> <span data-brand-name>AY SE</span> — <span data-owner-name>كروشيه هاند ميد</span>. جميع الحقوق محفوظة.</span>
+        <span>الدفع عبر فودافون كاش • اتصالات كاش • واتساب.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

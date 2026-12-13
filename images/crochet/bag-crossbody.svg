@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="شنطة كروس مكرمية">
+  <rect width="480" height="360" fill="#f5ece3"/>
+  <ellipse cx="240" cy="316" rx="95" ry="15" fill="#d3baa7" opacity="0.55"/>
+  <!-- Strap -->
+  <path d="M168 128 C145 55, 335 55, 312 128" fill="none" stroke="#9c5030" stroke-width="9" stroke-linecap="round"/>
+  <!-- Round / Saddle Bag -->
+  <rect x="148" y="120" width="184" height="162" rx="42" fill="#e8cdb5" stroke="#9c5030" stroke-width="3.5"/>
+  <!-- Flap -->
+  <path d="M148 158 C148 118, 332 118, 332 158 L332 190 C332 232, 148 232, 148 190 Z" fill="#f8ede3" stroke="#b45c39" stroke-width="3"/>
+  <!-- Crochet texture lines -->
+  <path d="M170 155 Q240 175 310 155" fill="none" stroke="#c06c47" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M170 185 Q240 205 310 185" fill="none" stroke="#c06c47" stroke-width="3" stroke-dasharray="6 6"/>
+  <!-- Wooden Button & Tassel -->
+  <circle cx="240" cy="212" r="12" fill="#7c472b"/>
+  <path d="M332 186 L344 252 M332 186 L332 258 M332 186 L322 252" stroke="#b45c39" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

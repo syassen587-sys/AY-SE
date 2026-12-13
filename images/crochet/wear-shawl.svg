@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="شال كروشيه شتوي">
+  <rect width="480" height="360" fill="#f4eee9"/>
+  <ellipse cx="240" cy="316" rx="135" ry="14" fill="#d0c0b4" opacity="0.5"/>
+  <!-- Folded Shawl -->
+  <path d="M105 110 L375 110 L240 278 Z" fill="#d89275" stroke="#9c5030" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M136 128 L344 128 L240 250 Z" fill="none" stroke="#fdf8f3" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M168 148 L312 148 L240 225 Z" fill="none" stroke="#fdf8f3" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <!-- Fringe tassels -->
+  <path d="M118 126 L104 162 M146 162 L132 198 M174 196 L160 232 M204 232 L192 268 M240 278 L240 314 M276 232 L288 268 M306 196 L320 232 M334 162 L348 198 M362 126 L376 162" stroke="#9c5030" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

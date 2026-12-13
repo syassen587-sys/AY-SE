@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="AY SE Crochet Logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf8f3"/>
+      <stop offset="100%" stop-color="#f5e6d8"/>
+    </linearGradient>
+    <linearGradient id="yarn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9825b"/>
+      <stop offset="100%" stop-color="#a84f2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bg)"/>
+  <rect x="10" y="10" width="220" height="220" rx="40" fill="none" stroke="#d9825b" stroke-width="2" stroke-dasharray="8 6" opacity="0.55"/>
+  <!-- Yarn Ball -->
+  <circle cx="120" cy="96" r="46" fill="url(#yarn)"/>
+  <path d="M84 78 C108 68, 138 72, 160 88" fill="none" stroke="#fdf8f3" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M78 96 C106 84, 136 90, 162 106" fill="none" stroke="#fdf8f3" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M84 114 C110 104, 136 110, 154 124" fill="none" stroke="#fdf8f3" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M102 54 C92 84, 96 116, 114 140" fill="none" stroke="#f5d5c0" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M126 52 C118 82, 122 114, 138 138" fill="none" stroke="#f5d5c0" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <!-- Crochet Hook -->
+  <path d="M68 132 L172 56" stroke="#6b3e26" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M172 56 C178 51, 184 56, 179 62 C177 64, 174 63, 172 60" fill="none" stroke="#6b3e26" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Trailing Yarn Thread -->
+  <path d="M148 134 C168 148, 186 138, 198 148" fill="none" stroke="#c06c47" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Brand Text -->
+  <text x="120" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="36" font-weight="bold" letter-spacing="4" fill="#2c1e16">AY SE</text>
+  <text x="120" y="204" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="12" letter-spacing="2" fill="#9c5030">HANDMADE CROCHET</text>
+</svg>

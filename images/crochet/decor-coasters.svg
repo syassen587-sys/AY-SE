@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="سلة كليم وكوسترات كروشيه">
+  <rect width="480" height="360" fill="#f7efe6"/>
+  <ellipse cx="240" cy="306" rx="145" ry="18" fill="#d7c0ab" opacity="0.55"/>
+  <!-- Storage Basket -->
+  <path d="M132 150 L318 150 L294 274 C290 290, 160 290, 156 274 Z" fill="#e6cbb3" stroke="#9c5030" stroke-width="3.5"/>
+  <ellipse cx="225" cy="150" rx="93" ry="22" fill="#cfa98a" stroke="#9c5030" stroke-width="3.5"/>
+  <!-- Knit stitch pattern -->
+  <path d="M148 188 Q225 212 302 188 M154 222 Q225 246 296 222 M160 256 Q225 278 290 256" fill="none" stroke="#9c5030" stroke-width="3" stroke-dasharray="7 6"/>
+  <!-- Coasters Stack -->
+  <ellipse cx="348" cy="264" rx="54" ry="18" fill="#c06c47" stroke="#8f4526" stroke-width="2.5"/>
+  <ellipse cx="348" cy="250" rx="54" ry="18" fill="#7d9b76" stroke="#556e4f" stroke-width="2.5"/>
+  <ellipse cx="348" cy="236" rx="54" ry="18" fill="#fffaf4" stroke="#c06c47" stroke-width="2.5"/>
+  <ellipse cx="348" cy="236" rx="34" ry="10" fill="none" stroke="#d9825b" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

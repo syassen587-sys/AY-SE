@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="أرنوب أميجرومي كروشيه">
+  <rect width="480" height="360" fill="#f6f1ea"/>
+  <ellipse cx="240" cy="316" rx="88" ry="15" fill="#d4c6b8" opacity="0.6"/>
+  <!-- Ears -->
+  <ellipse cx="208" cy="96" rx="22" ry="54" transform="rotate(-10 208 96)" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <ellipse cx="208" cy="98" rx="11" ry="36" transform="rotate(-10 208 98)" fill="#f2c6c2"/>
+  <ellipse cx="272" cy="96" rx="22" ry="54" transform="rotate(10 272 96)" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <ellipse cx="272" cy="98" rx="11" ry="36" transform="rotate(10 272 98)" fill="#f2c6c2"/>
+  <!-- Body -->
+  <ellipse cx="240" cy="245" rx="58" ry="64" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <!-- Arms & Feet -->
+  <ellipse cx="182" cy="238" rx="18" ry="32" transform="rotate(24 182 238)" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <ellipse cx="298" cy="238" rx="18" ry="32" transform="rotate(-24 298 238)" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <ellipse cx="204" cy="296" rx="22" ry="16" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <ellipse cx="276" cy="296" rx="22" ry="16" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <!-- Scarf -->
+  <path d="M190 198 Q240 218 290 198 L286 222 Q240 238 194 222 Z" fill="#7d9b76" stroke="#5b7855" stroke-width="2.5"/>
+  <path d="M254 212 L268 258 L244 260 L238 218 Z" fill="#7d9b76" stroke="#5b7855" stroke-width="2.5"/>
+  <!-- Head -->
+  <circle cx="240" cy="158" r="54" fill="#fff8f0" stroke="#c8ab94" stroke-width="3"/>
+  <circle cx="220" cy="152" r="5" fill="#2c1e16"/>
+  <circle cx="260" cy="152" r="5" fill="#2c1e16"/>
+  <circle cx="210" cy="166" r="8" fill="#f3b6b2" opacity="0.65"/>
+  <circle cx="270" cy="166" r="8" fill="#f3b6b2" opacity="0.65"/>
+  <polygon points="240,168 233,160 247,160" fill="#e08b86"/>
+  <path d="M232 174 Q240 182 248 174" fill="none" stroke="#6b4b3e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

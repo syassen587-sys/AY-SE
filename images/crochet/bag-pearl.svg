@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="شنطة سهرة كروشيه بخيط السلسلة">
+  <rect width="480" height="360" fill="#f7ece8"/>
+  <ellipse cx="240" cy="306" rx="110" ry="14" fill="#d9beb5" opacity="0.55"/>
+  <!-- Gold Chain Handle -->
+  <path d="M172 142 C180 78, 300 78, 308 142" fill="none" stroke="#d4a037" stroke-width="7" stroke-dasharray="10 6" stroke-linecap="round"/>
+  <!-- Clutch Body -->
+  <rect x="128" y="138" width="224" height="145" rx="26" fill="#6d3a47" stroke="#4f2631" stroke-width="3.5"/>
+  <path d="M128 164 L240 220 L352 164 L352 150 C352 138, 342 138, 330 138 L150 138 C138 138, 128 138, 128 150 Z" fill="#8b4d5d" stroke="#d4a037" stroke-width="2.5"/>
+  <!-- Pearl Clasp -->
+  <circle cx="240" cy="218" r="12" fill="#fffaf5" stroke="#d4a037" stroke-width="3"/>
+  <!-- Woven pattern -->
+  <path d="M148 240 Q240 260 332 240" fill="none" stroke="#f0c7d1" stroke-width="2.5" stroke-dasharray="5 7" opacity="0.6"/>
+</svg>
