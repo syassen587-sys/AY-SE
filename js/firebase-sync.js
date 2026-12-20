@@ -9,7 +9,10 @@
 
   var KEYS_STORAGE = "ayse_firebase_keys_v1";
 
-  var DEFAULT_FIREBASE_CONFIG = {
+  var DEFAULT_FIREBASE_CONFIG = {firebaseConfig = {
+  apiKey: "AIzaSyAe_fwlSscZaDLCFZTXXetX-80ZJoaJJ2w",
+  authDomain: "ay-se-cb2b3.firebaseapp.com",
+  projectId: "ay-se-cb2b3",
     apiKey: "YOUR_API_KEY",
     authDomain: "ay-se-22de9.firebaseapp.com",
     databaseURL: "رابط_قاعدة_البيانات_الذي_نسخته",
