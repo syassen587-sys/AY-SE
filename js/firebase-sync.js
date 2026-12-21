@@ -8,12 +8,28 @@
   "use strict";
 
   var KEYS_STORAGE = "ayse_firebase_keys_v1";
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
-  var DEFAULT_FIREBASE_CONFIG = {firebaseConfig = {
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
   apiKey: "AIzaSyAe_fwlSscZaDLCFZTXXetX-80ZJoaJJ2w",
   authDomain: "ay-se-cb2b3.firebaseapp.com",
   projectId: "ay-se-cb2b3",
-    apiKey: "YOUR_API_KEY",
+  storageBucket: "ay-se-cb2b3.firebasestorage.app",
+  messagingSenderId: "459609111083",
+  appId: "1:459609111083:web:5bc0254ce3ba25bde8486e",
+  measurementId: "G-7XWSE1XYQK"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+  var DEFAULT_FIREBASE_CONFIG = {
     authDomain: "ay-se-22de9.firebaseapp.com",
     databaseURL: "رابط_قاعدة_البيانات_الذي_نسخته",
     projectId: "ay-se-22de9",
